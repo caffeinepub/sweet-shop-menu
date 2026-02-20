@@ -1,0 +1,181 @@
+{
+  "kind": "build_request",
+  "title": "Add payment options with bank, GPay, and UPI integration in checkout",
+  "projectName": "Sweet Shop Online",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-42",
+      "text": "Add payment method selection to the checkout page with three options: Bank Transfer, GPay, and UPI, allowing users to choose their preferred payment method before order confirmation",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "add payment options and connect it with banks and gpay or upi in checkout"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Checkout page displays three payment method options: Bank Transfer, GPay, and UPI",
+        "Users can select one payment method before proceeding",
+        "Selected payment method is visually indicated",
+        "Payment method selection is required before order submission"
+      ]
+    },
+    {
+      "id": "REQ-43",
+      "text": "Update the Order data type in backend/main.mo to include a paymentMethod field (Text) storing the selected payment option (bank/gpay/upi) and a paymentStatus field (Text) with values like 'pending', 'completed', or 'failed'",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "add payment options and connect it with banks and gpay or upi in checkout"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Order type includes paymentMethod field of type Text",
+        "Order type includes paymentStatus field of type Text",
+        "addOrder function accepts and stores payment method and status",
+        "Existing orders continue to work with migration support"
+      ]
+    },
+    {
+      "id": "REQ-44",
+      "text": "Create a bank transfer payment component that displays bank account details (account number, IFSC code, account holder name, bank name) with a copy-to-clipboard button for easy reference",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "connect it with banks"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Bank account details are displayed when Bank Transfer is selected",
+        "All required banking information is shown clearly",
+        "Copy button copies account details to clipboard",
+        "Toast notification confirms successful copy action"
+      ]
+    },
+    {
+      "id": "REQ-45",
+      "text": "Create a GPay payment component that displays a GPay QR code image and the UPI ID for scanning, along with instructions for completing payment through the Google Pay app",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "gpay"
+        ]
+      },
+      "acceptanceCriteria": [
+        "GPay QR code image is displayed when GPay is selected",
+        "UPI ID is shown in text format with copy functionality",
+        "Clear instructions guide users through GPay payment process",
+        "Component follows the existing warm Indian aesthetic styling"
+      ]
+    },
+    {
+      "id": "REQ-46",
+      "text": "Create a UPI payment component that displays a UPI ID with copy functionality and generates a UPI payment link that opens the user's installed UPI apps (PhonePe, Paytm, etc.) with pre-filled payment details",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "upi"
+        ]
+      },
+      "acceptanceCriteria": [
+        "UPI ID is displayed with copy-to-clipboard functionality",
+        "UPI payment link is generated with correct format (upi://pay?pa=...&pn=...&am=...)",
+        "Link includes merchant UPI ID, shop name, and order amount",
+        "Clicking the link opens user's UPI apps with pre-filled details",
+        "Instructions explain how to complete payment in UPI app"
+      ]
+    },
+    {
+      "id": "REQ-47",
+      "text": "Update the checkout submission flow in CheckoutPage.tsx to include the selected payment method and set initial paymentStatus to 'pending' when creating orders through the backend addOrder function",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Form validation requires payment method selection",
+        "Selected payment method is passed to addOrder mutation",
+        "Payment status is set to 'pending' for new orders",
+        "Order submission works correctly with new payment fields",
+        "Cart is cleared after successful order creation"
+      ]
+    },
+    {
+      "id": "REQ-48",
+      "text": "Update the OrderConfirmationPage.tsx to display the selected payment method and payment instructions specific to the chosen method (bank transfer details, GPay QR code, or UPI link) along with the order confirmation",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Order confirmation shows selected payment method",
+        "Payment-specific instructions are displayed based on method",
+        "Bank transfer shows account details on confirmation page",
+        "GPay shows QR code on confirmation page",
+        "UPI shows payment link on confirmation page",
+        "Order details and estimated delivery remain visible"
+      ]
+    },
+    {
+      "id": "REQ-49",
+      "text": "Create a migration file (backend/migration.mo) that upgrades existing Order records to include default values for the new paymentMethod ('bank') and paymentStatus ('pending') fields",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Migration transforms old Order schema to new schema with payment fields",
+        "Existing orders receive default paymentMethod value of 'bank'",
+        "Existing orders receive default paymentStatus value of 'pending'",
+        "All existing order data (items, address, notes) is preserved",
+        "Migration follows the same pattern as the existing migration.mo file"
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, or frontend/src/main.tsx",
+    "Do not edit UI components in frontend/src/components/ui directory",
+    "Maintain single-actor architecture in backend/main.mo",
+    "UPI payment links must follow the standard UPI deep link format: upi://pay?pa=<UPI_ID>&pn=<NAME>&am=<AMOUNT>&cu=INR",
+    "All payment integrations are display-only (QR codes, UPI links, bank details) without actual payment gateway processing",
+    "Preserve existing cart and checkout functionality while adding payment method selection"
+  ],
+  "nonGoals": [
+    "Integration with third-party payment gateway APIs (Stripe, Razorpay, PayU)",
+    "Real-time payment verification or webhook handling",
+    "Automated payment status updates from banks or UPI apps",
+    "Credit card or debit card payment forms",
+    "International payment methods or multi-currency support",
+    "Payment refund or cancellation workflow",
+    "Payment history or transaction tracking features",
+    "Admin dashboard for payment management"
+  ],
+  "imageRequirements": {
+    "required": [
+      "GPay QR code with UPI payment information for the sweet shop (gpay-qr.dim_300x300.png)",
+      "Generic UPI payment icon showing multiple UPI app logos (upi-payment-icon.dim_200x200.png)"
+    ],
+    "edits": []
+  }
+}

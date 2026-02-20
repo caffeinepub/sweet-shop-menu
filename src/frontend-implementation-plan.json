@@ -1,0 +1,128 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add payment options with bank, GPay, and UPI integration in checkout",
+  "requirements": [
+    {
+      "id": "REQ-42",
+      "summary": "Add payment method selection to the checkout page with three options: Bank Transfer, GPay, and UPI",
+      "acceptanceCriteria": [
+        "Checkout page displays three payment method options: Bank Transfer, GPay, and UPI",
+        "Users can select one payment method before proceeding",
+        "Selected payment method is visually indicated",
+        "Payment method selection is required before order submission"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "modify",
+          "description": "Add payment method selection UI with three radio button options (Bank Transfer, GPay, UPI) in the checkout form. Add state management for selectedPaymentMethod. Update form validation to require payment method selection before order submission. Display error message if user attempts to submit without selecting a payment method. Style the payment method options using existing shadcn/ui RadioGroup component with Card wrappers for visual clarity and consistency with the warm Indian aesthetic."
+        }
+      ]
+    },
+    {
+      "id": "REQ-44",
+      "summary": "Create a bank transfer payment component that displays bank account details with copy-to-clipboard functionality",
+      "acceptanceCriteria": [
+        "Bank account details are displayed when Bank Transfer is selected",
+        "All required banking information is shown clearly",
+        "Copy button copies account details to clipboard",
+        "Toast notification confirms successful copy action"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/BankTransferPayment.tsx",
+          "operation": "create",
+          "description": "Create a new component that displays bank account details including account number, IFSC code, account holder name (Sweet Shop Online), and bank name. Include a copy-to-clipboard button next to each detail field using the existing Button component with a Copy icon. Implement clipboard copy functionality using navigator.clipboard.writeText. Show toast notification on successful copy using the existing toast system. Style using Card component with the warm Indian aesthetic color palette. Display this component conditionally in CheckoutPage when Bank Transfer is selected."
+        }
+      ]
+    },
+    {
+      "id": "REQ-45",
+      "summary": "Create a GPay payment component that displays a GPay QR code image and UPI ID with instructions",
+      "acceptanceCriteria": [
+        "GPay QR code image is displayed when GPay is selected",
+        "UPI ID is shown in text format with copy functionality",
+        "Clear instructions guide users through GPay payment process",
+        "Component follows the existing warm Indian aesthetic styling"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/GPayPayment.tsx",
+          "operation": "create",
+          "description": "Create a new component that displays the GPay QR code image from frontend/public/assets/generated/gpay-qr.dim_300x300.png. Show the UPI ID text with a copy-to-clipboard button using the existing Button component. Include step-by-step instructions: 1) Open Google Pay app, 2) Scan QR code or enter UPI ID, 3) Verify amount and complete payment. Use Card component for layout with proper spacing and the warm Indian color scheme. Add toast notification for successful UPI ID copy. Display this component conditionally in CheckoutPage when GPay is selected."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "modify",
+          "description": "Import and conditionally render the GPayPayment component when the user selects GPay as their payment method. Position the component below the payment method selection RadioGroup."
+        }
+      ]
+    },
+    {
+      "id": "REQ-46",
+      "summary": "Create a UPI payment component that displays UPI ID with copy functionality and generates a UPI payment link",
+      "acceptanceCriteria": [
+        "UPI ID is displayed with copy-to-clipboard functionality",
+        "UPI payment link is generated with correct format (upi://pay?pa=...&pn=...&am=...)",
+        "Link includes merchant UPI ID, shop name, and order amount",
+        "Clicking the link opens user's UPI apps with pre-filled details",
+        "Instructions explain how to complete payment in UPI app"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/UPIPayment.tsx",
+          "operation": "create",
+          "description": "Create a new component that accepts the total order amount as a prop. Display the merchant UPI ID with a copy-to-clipboard button. Generate a UPI payment link following the format: upi://pay?pa=<UPI_ID>&pn=Sweet%20Shop%20Online&am=<AMOUNT>&cu=INR. Include a prominent 'Pay with UPI' button that opens the generated link. Display the UPI payment icon from frontend/public/assets/generated/upi-payment-icon.dim_200x200.png. Show step-by-step instructions: 1) Click Pay with UPI button or copy UPI ID, 2) Select your preferred UPI app, 3) Verify payment details, 4) Complete payment using UPI PIN. Use Card component with warm Indian styling. Add toast notifications for copy actions. Display this component conditionally in CheckoutPage when UPI is selected."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "modify",
+          "description": "Import and conditionally render the UPIPayment component when the user selects UPI as their payment method. Pass the calculated cart total as a prop to the component. Position the component below the payment method selection RadioGroup."
+        }
+      ]
+    },
+    {
+      "id": "REQ-47",
+      "summary": "Update the checkout submission flow to include the selected payment method and set initial paymentStatus to 'pending'",
+      "acceptanceCriteria": [
+        "Form validation requires payment method selection",
+        "Selected payment method is passed to addOrder mutation",
+        "Payment status is set to 'pending' for new orders",
+        "Order submission works correctly with new payment fields",
+        "Cart is cleared after successful order creation"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "modify",
+          "description": "Update the handleSubmit function to include paymentMethod field (from selectedPaymentMethod state) and paymentStatus field (hardcoded to 'pending') when creating the order object. Add form validation to ensure paymentMethod is selected before allowing submission - show error message if not selected. Update the order object structure to match the backend Order interface with the new payment fields. Ensure the mutation call includes these new fields and that cart clearing still occurs on successful order creation. Update navigation to pass payment method data to the confirmation page via router state."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "modify",
+          "description": "Import and conditionally render the BankTransferPayment component when the user selects Bank Transfer as their payment method. Position the component below the payment method selection RadioGroup."
+        }
+      ]
+    },
+    {
+      "id": "REQ-48",
+      "summary": "Update the OrderConfirmationPage to display the selected payment method and payment instructions",
+      "acceptanceCriteria": [
+        "Order confirmation shows selected payment method",
+        "Payment-specific instructions are displayed based on method",
+        "Bank transfer shows account details on confirmation page",
+        "GPay shows QR code on confirmation page",
+        "UPI shows payment link on confirmation page",
+        "Order details and estimated delivery remain visible"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/OrderConfirmationPage.tsx",
+          "operation": "modify",
+          "description": "Retrieve the payment method from router state passed from CheckoutPage. Add a new section to display the selected payment method name. Conditionally render the appropriate payment component based on the payment method: BankTransferPayment for bank, GPayPayment for gpay, or UPIPayment for upi. Import all three payment components. Add a heading 'Complete Your Payment' above the payment instructions section. Position the payment instructions after the order confirmation message but before the estimated delivery information. Maintain the existing success message, order status, and delivery time displays. Use Card component to wrap the payment instructions section with consistent styling."
+        }
+      ]
+    }
+  ]
+}

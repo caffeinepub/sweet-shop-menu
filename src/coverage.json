@@ -1,0 +1,124 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-20T09:18:47.094Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 8,
+    "implemented": 6,
+    "items": [
+      {
+        "id": "REQ-42",
+        "summary": "Add payment method selection to the checkout page with three options: Bank Transfer, GPay, and UPI, allowing users to choose their preferred payment method before order confirmation",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/CheckoutPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/CheckoutPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-43",
+        "summary": "Update the Order data type in backend/main.mo to include a paymentMethod field (Text) storing the selected payment option (bank/gpay/upi) and a paymentStatus field (Text) with values like 'pending', 'completed', or 'failed'",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-44",
+        "summary": "Create a bank transfer payment component that displays bank account details (account number, IFSC code, account holder name, bank name) with a copy-to-clipboard button for easy reference",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/BankTransferPayment.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/BankTransferPayment.tsx"
+        ]
+      },
+      {
+        "id": "REQ-45",
+        "summary": "Create a GPay payment component that displays a GPay QR code image and the UPI ID for scanning, along with instructions for completing payment through the Google Pay app",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/GPayPayment.tsx",
+          "frontend/src/pages/CheckoutPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/GPayPayment.tsx",
+          "frontend/src/pages/CheckoutPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-46",
+        "summary": "Create a UPI payment component that displays a UPI ID with copy functionality and generates a UPI payment link that opens the user's installed UPI apps (PhonePe, Paytm, etc.) with pre-filled payment details",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/UPIPayment.tsx",
+          "frontend/src/pages/CheckoutPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/UPIPayment.tsx",
+          "frontend/src/pages/CheckoutPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-47",
+        "summary": "Update the checkout submission flow in CheckoutPage.tsx to include the selected payment method and set initial paymentStatus to 'pending' when creating orders through the backend addOrder function",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/CheckoutPage.tsx",
+          "frontend/src/pages/CheckoutPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/CheckoutPage.tsx",
+          "frontend/src/pages/CheckoutPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-48",
+        "summary": "Update the OrderConfirmationPage.tsx to display the selected payment method and payment instructions specific to the chosen method (bank transfer details, GPay QR code, or UPI link) along with the order confirmation",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/OrderConfirmationPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/OrderConfirmationPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-49",
+        "summary": "Create a migration file (backend/migration.mo) that upgrades existing Order records to include default values for the new paymentMethod ('bank') and paymentStatus ('pending') fields",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/public/assets/generated/gpay-qr.dim_300x300.png",
+    "frontend/public/assets/generated/upi-payment-icon.dim_200x200.png",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/BankTransferPayment.tsx",
+    "frontend/src/components/GPayPayment.tsx",
+    "frontend/src/components/UPIPayment.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/pages/CheckoutPage.tsx",
+    "frontend/src/pages/OrderConfirmationPage.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-payment-method-selection-to-the-checkout-page-with-three-options-bank-transfer-gpay-and-upi-allowing-users-to-choose-their-preferred-payment-method-before-order-confirmation",
+      "featureTitle": "Add payment method selection to the checkout page with three options: Bank Transfer, GPay, and UPI, allowing users to choose their preferred payment method before order confirmation",
+      "files": [
+        "frontend/src/pages/CheckoutPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-42"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-bank-transfer-payment-component-that-displays-bank-account-details-account-number-ifsc-code-account-holder-name-bank-name-with-a-copy-to-clipboard-button-for-easy-reference",
+      "featureTitle": "Create a bank transfer payment component that displays bank account details (account number, IFSC code, account holder name, bank name) with a copy-to-clipboard button for easy reference",
+      "files": [
+        "frontend/src/components/BankTransferPayment.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-44"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-gpay-payment-component-that-displays-a-gpay-qr-code-image-and-the-upi-id-for-scanning-along-with-instructions-for-completing-payment-through-the-google-pay-app",
+      "featureTitle": "Create a GPay payment component that displays a GPay QR code image and the UPI ID for scanning, along with instructions for completing payment through the Google Pay app",
+      "files": [
+        "frontend/src/components/GPayPayment.tsx",
+        "frontend/src/pages/CheckoutPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-45"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-upi-payment-component-that-displays-a-upi-id-with-copy-functionality-and-generates-a-upi-payment-link-that-opens-the-user-s-installed-upi-apps-phonepe-paytm-etc-with-pre-filled-payment-details",
+      "featureTitle": "Create a UPI payment component that displays a UPI ID with copy functionality and generates a UPI payment link that opens the user's installed UPI apps (PhonePe, Paytm, etc.) with pre-filled payment details",
+      "files": [
+        "frontend/src/components/UPIPayment.tsx",
+        "frontend/src/pages/CheckoutPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-46"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-checkout-submission-flow-in-checkoutpage-tsx-to-include-the-selected-payment-method-and-set-initial-paymentstatus-to-pending-when-creating-orders-through-the-backend-addorder-function",
+      "featureTitle": "Update the checkout submission flow in CheckoutPage.tsx to include the selected payment method and set initial paymentStatus to 'pending' when creating orders through the backend addOrder function",
+      "files": [
+        "frontend/src/pages/CheckoutPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-47"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-orderconfirmationpage-tsx-to-display-the-selected-payment-method-and-payment-instructions-specific-to-the-chosen-method-bank-transfer-details-gpay-qr-code-or-upi-link-along-with-the-order-confirmation",
+      "featureTitle": "Update the OrderConfirmationPage.tsx to display the selected payment method and payment instructions specific to the chosen method (bank transfer details, GPay QR code, or UPI link) along with the order confirmation",
+      "files": [
+        "frontend/src/pages/OrderConfirmationPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-48"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

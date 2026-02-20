@@ -1,0 +1,528 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 15,
+  "summary": "Website for an Indian sweet shop with comprehensive menu categorization (by category, occasion, region), online ordering system with customizable gift boxes, customer reviews section, contact information, and promotional offers",
+  "architectural_notes": [
+    "Website structure with menu sections for different food categories",
+    "Visual showcase design for featured sweet items",
+    "Menu page with all food categories organized",
+    "Shopping cart system for online orders",
+    "Customer reviews display and submission functionality",
+    "Contact information section with shop details",
+    "3D menu visualization system (likely using Three.js or similar WebGL library)",
+    "Multi-level categorization system (by type, occasion, region)",
+    "Custom gift box builder with personalization options",
+    "Product metadata including nutritional and certification information"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- GPay QR code with UPI payment information for the sweet shop (gpay-qr.dim_300x300.png)\n- Generic UPI payment icon showing multiple UPI app logos (upi-payment-icon.dim_200x200.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-homepage-layout-that-prominently-features-the-sweet-shop-s-main-menu-categories-traditional-indian-sweets-fast-food-cold-drinks-and-chinese-foods",
+      "title": "Create a homepage layout that prominently features the sweet shop's main menu categories: Traditional Indian Sweets, Fast Food, Cold Drinks, and Chinese Foods",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-traditional-indian-sweets-section-featuring-gulab-jamun-rasgulla-and-ras-malai-with-descriptions",
+      "title": "Create a Traditional Indian Sweets section featuring Gulab Jamun, Rasgulla, and Ras Malai with descriptions",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-fast-food-section-displaying-pizza-burger-and-sandwich-options",
+      "title": "Create a Fast Food section displaying pizza, burger, and sandwich options",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-cold-drinks-section-listing-available-beverage-options",
+      "title": "Create a Cold Drinks section listing available beverage options",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-chinese-foods-section-displaying-available-chinese-cuisine-items",
+      "title": "Create a Chinese Foods section displaying available Chinese cuisine items",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-warm-culturally-inspired-visual-theme-with-rich-colors-gold-saffron-deep-red-or-terracotta-tones-elegant-typography-that-evokes-traditional-indian-aesthetics-and-a-welcoming-layout-suitable-for-a-sweet-shop-ambiance-ensure-consistent-styling-across-all-menu-sections-with-appropriate-spacing-and-visual-hierarchy",
+      "title": "Apply a warm, culturally-inspired visual theme with rich colors (gold, saffron, deep red, or terracotta tones), elegant typography that evokes traditional Indian aesthetics, and a welcoming layout suitable for a sweet shop ambiance. Ensure consistent styling across all menu sections with appropriate spacing and visual hierarchy.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-generated-menu-item-images-as-static-assets-from-frontend-public-assets-generated-including-hero-banner-sweet-shop-items-fast-food-items-beverages-and-chinese-food-items",
+      "title": "Display generated menu item images as static assets from frontend/public/assets/generated, including hero banner, sweet shop items, fast food items, beverages, and Chinese food items",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-dedicated-menu-page-route-menu-that-displays-all-menu-categories-traditional-indian-sweets-fast-food-cold-drinks-chinese-foods-in-a-cleaner-layout-optimized-for-browsing-the-full-menu",
+      "title": "Create a dedicated Menu page route (/menu) that displays all menu categories (Traditional Indian Sweets, Fast Food, Cold Drinks, Chinese Foods) in a cleaner layout optimized for browsing the full menu",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-online-ordering-functionality-with-a-shopping-cart-that-allows-users-to-add-menu-items-adjust-quantities-view-cart-total-and-proceed-to-checkout",
+      "title": "Implement online ordering functionality with a shopping cart that allows users to add menu items, adjust quantities, view cart total, and proceed to checkout",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-checkout-flow-that-collects-delivery-address-phone-number-and-order-notes-then-confirms-the-order-and-stores-it-in-the-backend",
+      "title": "Create a checkout flow that collects delivery address, phone number, and order notes, then confirms the order and stores it in the backend",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-customer-reviews-section-that-displays-testimonials-with-customer-names-ratings-1-5-stars-review-text-and-dates",
+      "title": "Create a customer reviews section that displays testimonials with customer names, ratings (1-5 stars), review text, and dates",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-functionality-for-authenticated-users-to-submit-new-reviews-with-rating-and-review-text",
+      "title": "Add functionality for authenticated users to submit new reviews with rating and review text",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-contact-information-section-displaying-the-sweet-shop-s-phone-number-email-address-physical-address-and-business-hours",
+      "title": "Create a contact information section displaying the sweet shop's phone number, email address, physical address, and business hours",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-main-navigation-to-include-links-to-menu-cart-reviews-and-contact-sections-or-pages",
+      "title": "Update the main navigation to include links to Menu, Cart, Reviews, and Contact sections or pages",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-frontend-src-hooks-usequeries-ts-to-implement-react-query-hooks-for-fetching-orders-and-reviews-from-the-backend-actor",
+      "title": "Update frontend/src/hooks/useQueries.ts to implement React Query hooks for fetching orders and reviews from the backend actor",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-all-frontend-components-that-depend-on-backend-data-cart-checkout-reviews-properly-handle-loading-and-error-states",
+      "title": "Ensure all frontend components that depend on backend data (cart, checkout, reviews) properly handle loading and error states",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-3d-menu-display-component-that-renders-all-menu-items-gulab-jamun-rasgulla-ras-malai-pizza-burger-sandwich-as-interactive-3d-objects-in-a-spatial-layout",
+      "title": "Create a 3D menu display component that renders all menu items (Gulab Jamun, Rasgulla, Ras Malai, pizza, burger, sandwich) as interactive 3D objects in a spatial layout",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-interactive-camera-controls-allowing-users-to-rotate-zoom-and-pan-around-the-3d-menu-to-explore-items-from-different-angles",
+      "title": "Implement interactive camera controls allowing users to rotate, zoom, and pan around the 3D menu to explore items from different angles",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-hover-interactions-to-3d-menu-items-that-highlight-the-selected-item-and-display-its-name-description-and-price-when-a-user-hovers-over-or-clicks-on-it",
+      "title": "Add hover interactions to 3D menu items that highlight the selected item and display its name, description, and price when a user hovers over or clicks on it",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-integrate-the-3d-menu-view-into-the-existing-menu-page-route-menu-or-create-a-dedicated-3d-view-toggle-that-allows-users-to-switch-between-2d-grid-and-3d-spatial-layouts",
+      "title": "Integrate the 3D menu view into the existing menu page route (/menu) or create a dedicated 3D view toggle that allows users to switch between 2D grid and 3D spatial layouts",
+      "reqIds": [
+        "REQ-24"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-shop-by-category-section-displaying-six-categories-milk-sweets-with-examples-like-rasgulla-rasmalai-dry-fruit-sweets-like-kaju-katli-ladoo-collection-like-besan-ladoo-halwa-specials-sugar-free-sweets-and-vegan-options-each-category-should-include-a-thumbnail-image-for-visual-appeal",
+      "title": "Create a 'Shop by Category' section displaying six categories: Milk Sweets (with examples like Rasgulla, Rasmalai), Dry Fruit Sweets (like Kaju Katli), Ladoo Collection (like Besan Ladoo), Halwa Specials, Sugar-Free Sweets, and Vegan Options. Each category should include a thumbnail image for visual appeal.",
+      "reqIds": [
+        "REQ-25"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-shop-by-occasion-section-featuring-five-occasion-based-collections-diwali-specials-wedding-collection-corporate-gifting-birthday-hampers-and-festive-combos-each-occasion-should-be-presented-as-a-distinct-browsable-category",
+      "title": "Create a 'Shop by Occasion' section featuring five occasion-based collections: Diwali Specials, Wedding Collection, Corporate Gifting, Birthday Hampers, and Festive Combos. Each occasion should be presented as a distinct browsable category.",
+      "reqIds": [
+        "REQ-26"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-best-sellers-section-with-three-sub-sections-most-loved-trending-now-and-staff-picks-this-section-should-showcase-popular-items-with-social-proof-elements",
+      "title": "Create a 'Best Sellers' section with three sub-sections: Most Loved, Trending Now, and Staff Picks. This section should showcase popular items with social proof elements.",
+      "reqIds": [
+        "REQ-27"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-customize-your-box-feature-that-allows-users-to-choose-sweets-select-quantity-for-each-item-add-a-personalized-message-and-select-gift-wrapping-option-this-should-provide-a-premium-customization-experience",
+      "title": "Implement a 'Customize Your Box' feature that allows users to choose sweets, select quantity for each item, add a personalized message, and select gift wrapping option. This should provide a premium customization experience.",
+      "reqIds": [
+        "REQ-28"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-regional-specials-section-showcasing-four-regional-sweet-categories-bengali-sweets-south-indian-specials-rajasthani-mithai-and-maharashtrian-treats-each-regional-category-should-be-distinct-and-browsable",
+      "title": "Create a 'Regional Specials' section showcasing four regional sweet categories: Bengali Sweets, South Indian Specials, Rajasthani Mithai, and Maharashtrian Treats. Each regional category should be distinct and browsable.",
+      "reqIds": [
+        "REQ-29"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-health-ingredients-information-display-that-shows-ingredient-transparency-calories-information-a-no-added-preservatives-badge-and-fssai-certification-this-should-build-trust-and-provide-transparency",
+      "title": "Add a 'Health & Ingredients' information display that shows ingredient transparency, calories information, a 'No Added Preservatives' badge, and FSSAI certification. This should build trust and provide transparency.",
+      "reqIds": [
+        "REQ-30"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-offers-combos-section-featuring-festival-discounts-buy-2-get-1-deals-and-limited-edition-flavors-this-section-should-highlight-promotional-offers-to-drive-sales",
+      "title": "Create an 'Offers & Combos' section featuring Festival Discounts, Buy 2 Get 1 deals, and Limited Edition Flavors. This section should highlight promotional offers to drive sales.",
+      "reqIds": [
+        "REQ-31"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-main-navigation-and-menu-structure-to-include-links-or-sections-for-shop-by-category-shop-by-occasion-best-sellers-customize-your-box-regional-specials-health-ingredients-and-offers-combos-ensuring-easy-discoverability-of-all-new-features",
+      "title": "Update the main navigation and menu structure to include links or sections for Shop by Category, Shop by Occasion, Best Sellers, Customize Your Box, Regional Specials, Health & Ingredients, and Offers & Combos, ensuring easy discoverability of all new features.",
+      "reqIds": [
+        "REQ-32"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-render-generated-images-for-category-thumbnails-occasion-banners-regional-specialties-and-promotional-offers-as-static-assets-from-frontend-public-assets-generated",
+      "title": "Render generated images for category thumbnails, occasion banners, regional specialties, and promotional offers as static assets from frontend/public/assets/generated.",
+      "reqIds": [
+        "REQ-33"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-shopping-cart-component-that-displays-added-items-with-their-names-quantities-prices-and-subtotal-include-functionality-to-adjust-item-quantities-increase-decrease-and-remove-items-from-the-cart",
+      "title": "Create a shopping cart component that displays added items with their names, quantities, prices, and subtotal. Include functionality to adjust item quantities (increase/decrease) and remove items from the cart.",
+      "reqIds": [
+        "REQ-34"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-add-to-cart-buttons-to-all-menu-items-in-the-traditional-indian-sweets-fast-food-cold-drinks-and-chinese-foods-sections-as-well-as-items-in-shop-by-category-shop-by-occasion-best-sellers-and-regional-specials-sections",
+      "title": "Add 'Add to Cart' buttons to all menu items in the Traditional Indian Sweets, Fast Food, Cold Drinks, and Chinese Foods sections, as well as items in Shop by Category, Shop by Occasion, Best Sellers, and Regional Specials sections.",
+      "reqIds": [
+        "REQ-35"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-cart-icon-in-the-main-navigation-header-that-displays-the-current-number-of-items-in-the-cart-and-opens-the-cart-view-when-clicked",
+      "title": "Create a cart icon in the main navigation header that displays the current number of items in the cart and opens the cart view when clicked.",
+      "reqIds": [
+        "REQ-36"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-checkout-page-that-collects-customer-delivery-information-including-full-name-phone-number-delivery-address-street-city-postal-code-and-optional-order-notes",
+      "title": "Create a checkout page that collects customer delivery information including full name, phone number, delivery address (street, city, postal code), and optional order notes.",
+      "reqIds": [
+        "REQ-37"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-an-order-summary-in-the-checkout-page-showing-all-cart-items-with-quantities-individual-prices-subtotal-delivery-charges-if-applicable-and-final-total-amount",
+      "title": "Display an order summary in the checkout page showing all cart items with quantities, individual prices, subtotal, delivery charges (if applicable), and final total amount.",
+      "reqIds": [
+        "REQ-38"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-checkout-submission-that-creates-an-order-in-the-backend-using-the-existing-addorder-function-storing-customer-information-cart-items-and-order-details-clear-the-cart-and-show-order-confirmation-upon-successful-submission",
+      "title": "Implement checkout submission that creates an order in the backend using the existing addOrder function, storing customer information, cart items, and order details. Clear the cart and show order confirmation upon successful submission.",
+      "reqIds": [
+        "REQ-39"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-proceed-to-checkout-button-in-the-cart-view-that-navigates-to-the-checkout-page-disabled-when-cart-is-empty",
+      "title": "Add a 'Proceed to Checkout' button in the cart view that navigates to the checkout page, disabled when cart is empty.",
+      "reqIds": [
+        "REQ-40"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-payment-method-selection-to-the-checkout-page-with-three-options-bank-transfer-gpay-and-upi-allowing-users-to-choose-their-preferred-payment-method-before-order-confirmation",
+      "title": "Add payment method selection to the checkout page with three options: Bank Transfer, GPay, and UPI, allowing users to choose their preferred payment method before order confirmation",
+      "reqIds": [
+        "REQ-42"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-bank-transfer-payment-component-that-displays-bank-account-details-account-number-ifsc-code-account-holder-name-bank-name-with-a-copy-to-clipboard-button-for-easy-reference",
+      "title": "Create a bank transfer payment component that displays bank account details (account number, IFSC code, account holder name, bank name) with a copy-to-clipboard button for easy reference",
+      "reqIds": [
+        "REQ-44"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-gpay-payment-component-that-displays-a-gpay-qr-code-image-and-the-upi-id-for-scanning-along-with-instructions-for-completing-payment-through-the-google-pay-app",
+      "title": "Create a GPay payment component that displays a GPay QR code image and the UPI ID for scanning, along with instructions for completing payment through the Google Pay app",
+      "reqIds": [
+        "REQ-45"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-upi-payment-component-that-displays-a-upi-id-with-copy-functionality-and-generates-a-upi-payment-link-that-opens-the-user-s-installed-upi-apps-phonepe-paytm-etc-with-pre-filled-payment-details",
+      "title": "Create a UPI payment component that displays a UPI ID with copy functionality and generates a UPI payment link that opens the user's installed UPI apps (PhonePe, Paytm, etc.) with pre-filled payment details",
+      "reqIds": [
+        "REQ-46"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-checkout-submission-flow-in-checkoutpage-tsx-to-include-the-selected-payment-method-and-set-initial-paymentstatus-to-pending-when-creating-orders-through-the-backend-addorder-function",
+      "title": "Update the checkout submission flow in CheckoutPage.tsx to include the selected payment method and set initial paymentStatus to 'pending' when creating orders through the backend addOrder function",
+      "reqIds": [
+        "REQ-47"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-orderconfirmationpage-tsx-to-display-the-selected-payment-method-and-payment-instructions-specific-to-the-chosen-method-bank-transfer-details-gpay-qr-code-or-upi-link-along-with-the-order-confirmation",
+      "title": "Update the OrderConfirmationPage.tsx to display the selected payment method and payment instructions specific to the chosen method (bank transfer details, GPay QR code, or UPI link) along with the order confirmation",
+      "reqIds": [
+        "REQ-48"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Display main menu with traditional Indian sweets",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Showcase special sweets: Gulab Jamun, Rasgulla, Ras Malai",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Display fast food items: pizza, burger, sandwich",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Display cold drinks menu",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Display Chinese foods menu",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Create a dedicated menu page",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Add online ordering functionality with cart and checkout",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Create customer reviews/testimonials section",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Add contact information section",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Add pricing information to all menu items and display prices consistently across menu sections and cart",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Implement backend actor functionality in backend/main.mo to support order storage and retrieval, replacing the current empty actor implementation",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Add stable storage declarations in backend/main.mo to persist orders and reviews across canister upgrades",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Convert menu display to 3D interactive menu with all food items (Gulab Jamun, Rasgulla, Ras Malai, pizza, burger, sandwich)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Integrate Three.js with React Three Fiber into the frontend to enable 3D rendering capabilities",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-18",
+      "summary": "Create 'Shop by Category' section with Milk Sweets, Dry Fruit Sweets, Ladoo Collection, Halwa Specials, Sugar-Free Sweets, and Vegan Options, each with thumbnail images",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-19",
+      "summary": "Create 'Shop by Occasion' section with Diwali Specials, Wedding Collection, Corporate Gifting, Birthday Hampers, and Festive Combos",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-20",
+      "summary": "Create 'Best Sellers' section featuring Most Loved, Trending Now, and Staff Picks items",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-21",
+      "summary": "Implement 'Customize Your Box' feature allowing users to choose sweets, select quantity, add personalized message, and select gift wrapping option",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-22",
+      "summary": "Create 'Regional Specials' section with Bengali Sweets, South Indian Specials, Rajasthani Mithai, and Maharashtrian Treats",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-23",
+      "summary": "Add 'Health & Ingredients' information display with ingredient transparency, calories info, no added preservatives badge, and FSSAI certification",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-24",
+      "summary": "Create 'Offers & Combos' section featuring Festival Discounts, Buy 2 Get 1 deals, and Limited Edition Flavors",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-32",
+      "summary": "Update the existing Order data structure in backend/main.mo to include an items array with product details (name, quantity, price) alongside the existing address and notes fields.",
+      "reqIds": [
+        "REQ-41"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-33",
+      "summary": "Add payment options in checkout with bank integration, GPay, and UPI payment methods",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-35",
+      "summary": "Update the Order data type in backend/main.mo to include a paymentMethod field (Text) storing the selected payment option (bank/gpay/upi) and a paymentStatus field (Text) with values like 'pending', 'completed', or 'failed'",
+      "reqIds": [
+        "REQ-43"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-41",
+      "summary": "Create a migration file (backend/migration.mo) that upgrades existing Order records to include default values for the new paymentMethod ('bank') and paymentStatus ('pending') fields",
+      "reqIds": [
+        "REQ-49"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Sweet Shop Menu",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
